@@ -1,8 +1,10 @@
-# Pure Tube 0.9.0: checks
+# Pure Tube 0.9.1: checks
 
 <img src="../docs/vst-compatible.png" width="90" align="right" alt="VST Compatible. VST is a registered trademark of Steinberg Media Technologies GmbH">
 
 Everything here was measured on the released file or on its core, on Windows 11 with a recent AMD Ryzen processor. No listening test is included.
+
+Version 0.9.1 only changes two texts in the window. Its output is the same as that of 0.9.0, bit for bit; the validator, pluginval (2 runs), the real host and the window test were repeated with it, the figures below are from 0.9.0.
 
 ## The plugin
 | Check | Result |

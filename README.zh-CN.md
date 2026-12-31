@@ -6,9 +6,52 @@
 
 免费开源的 VST® 3 插件，为**听音乐**而做，不是为混音。它们来自 [HQP Remote](https://github.com/masa17188/hqplayer-remote/blob/main/README.zh-CN.md) 的“音色实验室”，可以单独用在 foobar2000、JRiver Media Center 等能载入 VST 3 插件的软件里。
 
-第一个是 **Pure Tube（纯净胆味）0.9**，Windows 64 位试用版。
+| 插件 | 作用 |
+|---|---|
+| **[Transient Shaping（瞬态塑型）](#transient-shaping瞬态塑型)0.9** | 鼓点和拨弦更有力，或更柔和 |
+| **[Pure Tube（纯净胆味）](#pure-tube纯净胆味)0.9** | 加上电子管特有的 2 次谐波 |
 
-**[下载](https://github.com/masa17188/tone-lab-plugins/releases)**
+两个都是 Windows 64 位试用版。**[下载](https://github.com/masa17188/tone-lab-plugins/releases)**
+
+## 安装
+1. 解压下载的文件。
+2. 把以 `.vst3` 结尾的整个文件夹复制到 `C:\Program Files\Common Files\VST3`；也可以放在任何地方，再把那个位置加到播放软件的插件文件夹里。
+3. 让软件重新搜索插件，然后启用它。
+
+foobar2000 还需要免费的 [VST 3 组件](https://foobar2000.org/components/view/foo_dsp_vst3)。Roon 和 HQPlayer 不能载入插件，请用 HQP Remote 里的音色实验室，功能相同。
+
+想删除，删掉插件的文件夹就行。它不改动电脑的其他地方。
+
+## Transient Shaping（瞬态塑型）
+
+鼓点和拨弦更有力，或更柔和；人声基本不动。
+
+<img src="docs/transient-shaping-zh.png" width="600" alt="瞬态塑型窗口：更柔和 5 档、更有力 5 档、五个音区现在改了多少、输出和最高峰">
+
+- **只改每一下的开头。** 提前约 65 毫秒听到后面的音乐，找出每一下敲击，只抬高或压低它最前面的 30 毫秒左右。没有敲击的地方什么都不改，输出在 0 dB 时一位不差。
+- **两边各 5 档。** 一档一档往上开，觉得不自然了就退一档。
+- **尽量不碰人声。** 敲击是突然跳起来的，而且几个音区同时响；唱字起得慢，齿音只在高处，所以基本不算敲击。
+- **看得见，也听得见。** 五个横条显示每一下被抬高或压低多少；点“只听改动”就只听到改动的部分。
+
+这是口味，不是修复：录音时压掉的力度算不回来。我们没有做过盲听测试。
+
+### 第一次听
+1. 放一首有鼓、贝斯或吉他的歌。小提琴或清唱几乎不变。
+2. 从**更有力 2 档**开始，再试 3 档和 4 档。
+3. 想公平比较，就在 **0** 和某一档之间切换，两边一样响。**关闭**时会大 4 dB，因为鼓点变高需要位置，输出从 −4 dB 开始。
+4. “最高峰”变成橙色按钮，说明鼓点太高、可能破音，点一下自动调低。
+
+### 检查结果
+| | 结果 |
+|---|---|
+| Steinberg 官方检查程序 | 47 项通过，0 项失败 |
+| pluginval 1.0.4 最高等级（10 级） | 连跑 3 次都通过 |
+| 0 档且输出 0 dB，以及关闭 | 音乐一位不改 |
+| 延迟 | 65 到 67 毫秒，会告诉播放软件 |
+| 运算量 | 44.1 kHz 约占一个核心的 1 %，192 kHz 约 5 % |
+| 播放时临时申请内存 | 没有 |
+
+**不足：** 很响的流行歌开到“更有力”5 档，默认的 −4 dB 可能不够，窗口会提示。“更柔和”的作用比“更有力”小：5 档时低音鼓大约 −3 dB，对比 +7 dB。详细数字见 [CHECKS.md](transient-shaping/CHECKS.md)（英文）。
 
 ## Pure Tube（纯净胆味）
 
@@ -23,15 +66,6 @@
 - **看得见，也听得见。** 窗口实时显示现在加了多少，点“只听新加的”就只听到加进去的部分。
 
 它**不是**某台胆机或某个电子管的复制品。它是有意加入失真，好不好听由你的耳朵决定。我们没有做过盲听测试。
-
-### 安装
-1. 解压下载的文件。
-2. 把 `PureTube.vst3` 整个文件夹复制到 `C:\Program Files\Common Files\VST3`；也可以放在任何地方，再把那个位置加到播放软件的插件文件夹里。
-3. 让软件重新搜索插件，然后启用 **Pure Tube**。
-
-foobar2000 还需要免费的 [VST 3 组件](https://foobar2000.org/components/view/foo_dsp_vst3)。Roon 和 HQPlayer 不能载入插件，请用 HQP Remote 里的音色实验室，功能相同。
-
-想删除，删掉这个文件夹就行。它不改动电脑的其他地方。
 
 ### 第一次听
 1. 放一首人声清楚的歌，选**女声**或**男声**。
@@ -62,15 +96,15 @@ foobar2000 还需要免费的 [VST 3 组件](https://foobar2000.org/components/v
 
 详细数字和重做方法：[CHECKS.md](pure-tube/CHECKS.md)（英文）。
 
-### 需要知道的
-- 这是试用版，在 Windows 11 上测试过。还没有苹果电脑版和 Linux 版。
-- 文件还没有数字签名，Windows 11 的“智能应用控制”可能会拦住它。发布页上写了文件的 SHA-256 校验码。
+## 需要知道的
+- 这两个都是试用版，在 Windows 11 上测试过。还没有苹果电脑版和 Linux 版。
+- 文件还没有数字签名，Windows 11 的“智能应用控制”可能会拦住它们。发布页上写了文件的 SHA-256 校验码。
 - 如果某个软件载入不了，请[提交问题](https://github.com/masa17188/tone-lab-plugins/issues)，写上软件名称和版本。
 
 ## 自己编译
-步骤见[英文说明](README.md#build-it-yourself)。用 llvm-mingw 20261215 编译出来的 `PureTube.vst3` 和下载包里的逐字节相同，可以验证下载的文件确实来自这份源代码。
+步骤见[英文说明](README.md#build-it-yourself)。用 llvm-mingw 20261215 编译出来的文件和下载包里的逐字节相同，可以验证下载的文件确实来自这份源代码。
 
-声音部分只有一个文件，不依赖任何框架：[puretube.h](pure-tube/core/puretube.h)。
+每个插件的声音部分只有一个文件，不依赖任何框架：[shaping.h](transient-shaping/core/shaping.h) 和 [puretube.h](pure-tube/core/puretube.h)。
 
 ## 许可
 [MIT](LICENSE)，作者 [Marcus17](https://github.com/masa17188)，多伦多。用到的其他部件各有许可，见 [THIRD-PARTY.txt](THIRD-PARTY.txt)。

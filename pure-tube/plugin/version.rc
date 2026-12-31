@@ -1,8 +1,8 @@
 // what Windows shows under Properties > Details
 #include <winver.h>
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 0,9,0,0
-PRODUCTVERSION 0,9,0,0
+FILEVERSION 0,9,1,0
+PRODUCTVERSION 0,9,1,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS VS_FF_PRERELEASE
 FILEOS VOS_NT_WINDOWS32
@@ -14,12 +14,12 @@ BEGIN
 		BEGIN
 			VALUE "CompanyName", "Marcus17"
 			VALUE "FileDescription", "Pure Tube VST3 plug-in"
-			VALUE "FileVersion", "0.9.0"
+			VALUE "FileVersion", "0.9.1"
 			VALUE "InternalName", "PureTube"
 			VALUE "LegalCopyright", "Copyright (c) 2026 Marcus17, MIT licence"
 			VALUE "OriginalFilename", "PureTube.vst3"
 			VALUE "ProductName", "Pure Tube"
-			VALUE "ProductVersion", "0.9.0"
+			VALUE "ProductVersion", "0.9.1"
 			VALUE "Comments", "https://github.com/masa17188/tone-lab-plugins"
 		END
 	END

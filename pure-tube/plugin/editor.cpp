@@ -35,7 +35,7 @@ static const Fine kFine[] = {
 	{kLevel, {"输出", "Output"}, " dB", .5, {"总音量。加了泛音后如果觉得更响，可以在这里拉低。", "Overall level. Lower it to compare at equal loudness."}},
 };
 static const Words kHelpAmount = {"2 次谐波加多少，占原音的百分比。4 % 是起点，用耳朵决定。", "How much 2nd harmonic is added, in % of the note. Start at 4 % and let your ears decide."};
-static const Words kHelpKind = {"选你在听的声音：只在它的音区里加泛音，其他声音尽量不碰。", "Choose what you listen to: overtones are added in its range, the rest is left alone."};
+static const Words kHelpKind = {"预设：选你在听的声音。同一音高范围里的其他声音也会加上，范围以外尽量不碰。", "Presets: choose what you listen to. Other sounds in the same pitch range get overtones too."};
 static const Words kHelpNow = {"现在真正加进去的量，和音乐相比。没有这种声音时会自己降下来。", "What is really being added now, against the music. It falls by itself when there is nothing to work on."};
 static const Words kHelpPhase = {"只改变新加泛音的方向，原声不动。一般用“跟随音乐”。", "Only turns the added overtones, never the music. “In step” suits most music."};
 static const Words kHelpOnly = {"只听新加的部分，方便检查它到底加了什么。听完记得切回“音乐”。", "Hear only what is added, to check it. Remember to switch back to “Music”."};
@@ -88,7 +88,7 @@ public:
 		const bool on = plain(kBypassed) < .5;
 
 		text(c, "Pure Tube", 24, 12, 220, 28, 21, kInk, kLeftText, true);
-		text(c, say({"给人声和乐器加上电子管的二次谐波", "Tube warmth for one voice or instrument"}), 24, 37, 330, 16, 11, kSoft);
+		text(c, say({"加上电子管的二次谐波，有为人声和乐器调好的预设", "Tube warmth, with presets for voices and instruments"}), 24, 37, 330, 16, 11, kSoft);
 		button(c, CRect(430, 17, 486, 43), chinese ? "English" : "中文", false, {kLang, 0, 0}, {}, 11);
 		button(c, CRect(494, 17, 576, 43), on ? say({"已开启", "On"}) : say({"已关闭", "Off"}), on, {kSet, kBypassed, on ? 1. : 0.}, {"总开关。关闭时音乐原样通过，一位不改。", "Main switch. When off, the music passes bit for bit unchanged."}, 12);
 
