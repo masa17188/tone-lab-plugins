@@ -12,12 +12,12 @@ The first one is **Pure Tube 0.9**, a trial version for Windows (64-bit).
 
 ## Pure Tube
 
-Adds the 2nd harmonic that tubes are known for, to one voice or instrument at a time.
+Adds the 2nd harmonic that tubes are known for, with presets tuned for voices and instruments. It does not separate them: other sounds in the same pitch range get it too.
 
 <img src="docs/pure-tube-en.png" width="600" alt="Pure Tube: choice of voice or instrument, amount, what is being added now, and six fine settings">
 
 - **The music itself stays untouched.** The overtones are made separately and added on top. At 0 % or switched off, every bit stays the same.
-- **Made for what you listen to.** Female or male voice, violin, cello, plucked strings, piano, jazz or any music: overtones are added in that range, the rest is left alone.
+- **Made for what you listen to.** Female or male voice, violin, cello, plucked strings, piano, jazz or any music: each preset sets a pitch range and how the overtones are made there. The names are presets, not source separation: whatever plays in that range gets overtones, and the rest is left alone.
 - **Every note gets its share.** A single tube curve treats loud and soft notes differently and mixes the notes of a chord. Pure Tube works in narrow bands, each relative to its own level, so most notes of a chord stay apart.
 - **In step with the music.** The new overtones are turned to match the ones already in the music, so they add to them instead of cancelling them.
 - **You see and hear what is added.** The window shows the amount being added at this moment, and "Added only" lets you hear nothing but that.
