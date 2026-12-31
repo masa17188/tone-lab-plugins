@@ -1,0 +1,7 @@
+sdk/
+build*/
+*.dll
+*.exe
+*.bmp
+__pycache__/
+*.zip
